@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WOC.mag 작업판</title>
+<meta name="claude:search" content="웰니스와 아웃도어 매거진의 카드뉴스 작업판. 한 달 발행 달력에서 날짜를 누르면 카드 시안, 장별 문구, 캡션, 확인할 것이 나오고, 작업 상태와 디자인 파일 링크, 메모를 함께 남긴다. 콘텐츠 캘린더, 편집 일정표, 디자이너 협업 보드.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121a18);--ink:light-dark(#17211e,#eef2f0);--soft:light-dark(#edf0ee,#1e2926);--mute:light-dark(#56625e,#a5b2ad);--line:light-dark(#cdd5d1,#36443f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{font-family:'Noto Serif KR',serif;font-weight:600;line-height:1.25;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(28px,4vw,38px)}h2{font-size:clamp(28px,4.4vw,44px)}h3{font-size:22px}p{margin:0}
+main,header,footer{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding-block:28px 20px}
+#sum{color:var(--mute);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid #c9402b;outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);border-radius:6px}[hidden]{display:none!important}:disabled{opacity:.5;cursor:default}.btn:hover{background:var(--soft)}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#cal>b{font-size:14px;font-weight:600;color:var(--mute);padding:4px 8px}
+.day{min-height:112px;padding:10px;background:var(--soft);color:var(--mute);border:0;border-radius:4px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;font-size:14px;line-height:1.35}
+.day.on{background:var(--c);color:#fff}.day strong{font-size:18px;line-height:1.1}.day .ax{font-weight:800;font-size:13px;margin-top:4px}.day .st{margin-top:auto;font-size:13px;padding-top:6px}
+.day[aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}.day .tp{margin-top:2px}
+.blank{visibility:hidden}
+#post{margin-top:40px;padding-top:32px;border-top:8px solid var(--c)}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}.top p{font-weight:600}.top div{display:flex;gap:8px}
+.why{max-width:68ch;margin-top:14px;color:var(--mute)}
+.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;background:var(--soft);padding:24px;border-radius:8px;margin-top:28px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+select,input,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}textarea{min-height:88px;resize:vertical;display:block}
+.desk>div>*+label{margin-top:18px}.row{display:flex;gap:8px;margin-top:8px}.row select{width:auto}
+#notes{list-style:none;margin:0 0 14px;padding:0;max-height:280px;overflow:auto}#notes li{padding:10px 0;border-bottom:1px solid var(--line);white-space:pre-wrap}#notes small{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px}#notes button{border:0;background:none;color:var(--mute);min-height:32px;text-decoration:underline;font-size:13px}
+#msg{grid-column:1/-1;font-size:14px;color:var(--mute)}#open{font-size:15px;display:inline-block;margin-top:8px;color:inherit}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px}.gal img{flex:none;width:min(78vw,300px);aspect-ratio:4/5;scroll-snap-align:start;display:block}
+.sec{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:40px 0 8px}
+.card{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px 20px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.card>b{font-size:15px;padding-top:3px}.card .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:23px;line-height:1.35;white-space:pre-line}.card .b{margin-top:8px;max-width:62ch;white-space:pre-line}.card .ph{margin-top:10px;font-size:15px;color:var(--mute)}
+#capt{white-space:pre-line;background:var(--soft);padding:24px;border-radius:8px;max-width:72ch}
+#chk{margin:0;padding-left:20px;max-width:72ch}
+body.local .desk{grid-template-columns:minmax(0,360px)}body.local .desk>div:nth-child(2),body.local label[for=link],body.local #link,body.local #open{display:none}
+.empty{background:var(--soft);padding:40px 24px;border-radius:8px;margin-top:28px;font-size:17px}
+.spec{margin-top:64px;padding-block:36px 8px;border-top:1px solid var(--line)}.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.sw button{border:0;color:#fff;text-align:left;padding:18px 16px;min-height:96px;font-size:14px}.sw b{display:block;font-size:16px;font-weight:800}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;max-width:76ch}dt{font-weight:600}dd{margin:0}
+footer{padding-block:28px 48px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.day{min-height:58px;padding:6px}.day .tp,.day .ax,.day .st{display:none}.day.on::after{content:attr(data-s);font-size:13px;margin-top:auto}.desk{grid-template-columns:minmax(0,1fr);padding:18px}.card{grid-template-columns:minmax(0,1fr) auto}.card>div{grid-column:1/-1;grid-row:2}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:8px}}
+</style></head><body>
+<header><h1>WOC.mag 2027년 1월</h1><p id="sum"></p></header>
+<main>
+<div id="cal"></div>
+<section id="post" aria-live="off"></section>
+<section class="spec"><h3>디자인 기준</h3>
+<div class="sw" id="sw"></div>
+<dl><dt>크기</dt><dd>1080 × 1350px (4:5), 좌우 여백 90px. 프로필 격자에서 양옆이 조금 잘리니 글자는 여백 안쪽에 둡니다.</dd>
+<dt>글꼴</dt><dd>시안은 제목에 Noto Serif KR 600, 본문에 Noto Sans KR을 썼습니다.</dd>
+<dt>본문 크기</dt><dd>휴대폰에서 읽히도록 36px 이상을 권합니다.</dd>
+<dt>분위기</dt><dd>사진과 글이 중심인 감성 에디토리얼. 시안의 풍경 그림은 임시이니 사진으로 바꿔주세요.</dd>
+<dt>하단 표기</dt><dd>왼쪽 WELLNESS OUTDOOR CLUB, 오른쪽 WOC.mag</dd></dl></section>
+</main>
+<footer>WELLNESS OUTDOOR CLUB. Take Your Wellness Outside.</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),P=D.posts,$=i=>document.getElementById(i);
+const S=['원고 준비 중','디자인 대기','디자인 중','확인 요청','완성','업로드함'],short=['글','대기','작업','확인','완성','올림'];
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let work={},notes=[],db=null,ready=false,canWrite=true,cur=null,gone=false;
+const st=p=>{const s=work[p.id]?.state;return S.includes(s)?s:(p.cards.length?S[1]:S[0])};
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+function cal(){
+  const f=document.activeElement?.dataset?.id;
+  let h=[...'월화수목금토일'].map(d=>`<b>${d}</b>`).join('')+'<span class="blank"></span>'.repeat(4);
+  for(let d=1;d<=31;d++){const p=P.find(x=>x.day===d);
+    h+=p?`<button class="day on" data-id="${p.id}" data-s="${short[S.indexOf(st(p))]}" style="--c:${D.axes[p.axis]}" aria-current="${p===cur}" aria-label="1월 ${d}일 ${e(p.axis)} ${e(p.topic)}, ${st(p)}"><strong>${d}</strong><span class="ax">${e(p.axis)}</span><span class="tp">${e(p.topic)}</span><span class="st">${st(p)}</span></button>`:`<div class="day"><strong>${d}</strong></div>`}
+  $('cal').innerHTML=h;if(f)document.querySelector(`[data-id="${f}"]`)?.focus();
+  const n=s=>P.filter(p=>S.indexOf(st(p))>=s).length;
+  $('sum').textContent=`모두 ${P.length}개, 글 준비 ${n(1)}개, 디자인 완성 ${n(4)}개, 업로드 ${n(5)}개`;
+}
+const text=c=>[c.title,c.sub,c.body,...(c.items||[]).map(i=>'- '+i)].filter(Boolean).join('\n');
+function show(p){
+  cur=p;const i=P.indexOf(p),box=$('post');box.style.setProperty('--c',D.axes[p.axis]);
+  box.innerHTML=`<div class="top"><p>1월 ${p.day}일 ${p.wd}요일, ${e(p.axis)}</p><div><button class="btn" id="prev" ${i?'':'disabled'}>이전 글</button><button class="btn" id="next" ${i<P.length-1?'':'disabled'}>다음 글</button></div></div>
+  <h2>${e(p.topic)}</h2>${p.why?`<p class="why">${e(p.why)}</p>`:''}
+  <div class="desk"><div><label for="state">${D.local?'내 작업 표시 (이 브라우저에만 저장)':'작업 상태'}</label><select id="state">${S.map(s=>`<option>${s}</option>`).join('')}</select>
+  <label for="link">디자인 파일 링크</label><input id="link" type="url" placeholder="https:// 로 시작하는 피그마, 캔바, 드라이브 주소"><a id="open" target="_blank" rel="noopener" hidden>디자인 파일 열기</a></div>
+  <div><label for="note">메모</label><ul id="notes"></ul><textarea id="note" placeholder="고칠 점이나 궁금한 점"></textarea><div class="row"><select id="who" aria-label="작성자"><option>운영자</option><option>디자이너</option></select><button class="btn" id="add">메모 남기기</button></div></div><p id="msg" role="status"></p></div>
+  ${p.cards.length?`${p.imgs.length?`<div class="gal" tabindex="0" aria-label="카드 시안">${p.imgs.map((s,k)=>`<img src="${s}" alt="카드 시안 ${k+1}장" loading="lazy">`).join('')}</div>`:''}
+  <div class="sec"><h3>카드 문구</h3><button class="btn" data-copy="all">전체 문구 복사</button></div>
+  ${p.cards.map((c,k)=>`<div class="card"><b>${k+1}장</b><div><p class="t">${e(c.title)}</p>${c.sub?`<p class="b">${e(c.sub)}</p>`:''}${c.body?`<p class="b">${e(c.body)}</p>`:''}${c.items?.length?`<p class="b">${c.items.map(e).join('\n')}</p>`:''}${c.photo?`<p class="ph">사진 제안: ${e(c.photo)}</p>`:''}</div><button class="btn" data-copy="${k}" aria-label="${k+1}장 문구 복사">복사</button></div>`).join('')}
+  <div class="sec"><h3>캡션</h3><button class="btn" data-copy="cap">캡션 복사</button></div><p id="capt">${e(p.caption)}</p>
+  ${p.checks.length?`<div class="sec"><h3>올리기 전에 확인할 것</h3></div><ul id="chk">${p.checks.map(c=>`<li>${e(c)}</li>`).join('')}</ul>`:''}`:`<p class="empty">원고를 준비하고 있습니다.${p.need?` 남은 일: ${e(p.need)}`:''}</p>`}`;
+  $('who').value=store.get('woc-who')==='디자이너'?'디자이너':'운영자';$('note').value=store.get('woc-draft-'+p.id)||'';
+  sync();cal();
+}
+function sync(){ if(!cur)return;
+  const w=work[cur.id]||{};
+  if(document.activeElement!==$('state'))$('state').value=st(cur);
+  if(document.activeElement!==$('link'))$('link').value=w.link||'';
+  const ok=/^https:\/\//.test(w.link||'');$('open').hidden=!ok;if(ok)$('open').href=w.link;
+  const ns=notes.filter(n=>n.post===cur.id);
+  $('notes').innerHTML=ns.map(n=>`<li>${e(n.text)}<small><span>${e(n.who)}, ${e(new Date(n.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span>${canWrite?`<button data-del="${e(n.id)}">지우기</button>`:''}</small></li>`).join('');
+  for(const i of['state','link','note','add','who'])$(i).disabled=!ready||!canWrite||gone;
+  if(gone)say('지금은 저장할 수 없습니다. 원고는 그대로 볼 수 있습니다.');
+  else if(!ready)say('저장된 작업 상태를 불러오는 중입니다.');
+  else if(!canWrite)say('보기 권한으로 열었습니다. 상태와 메모를 바꾸려면 편집 권한이 필요합니다.');
+  else if(/불러오는|보기 권한/.test($('msg').textContent))say('');
+}
+const say=t=>{$('msg').textContent=t};
+async function save(fn,done){try{await fn();say(done)}catch(x){if(x?.code==='invalid_argument'){canWrite=false;sync()}else say('저장하지 못했습니다. 잠시 뒤 다시 해보세요.')}}
+let chain=Promise.resolve();
+const put=(id,patch)=>chain=chain.then(()=>save(async()=>{const n={...(work[id]||{}),...patch};await db.doc('work/'+id).set(n);work[id]=n},'저장했습니다.')).then(()=>{cal();sync()});
+function go(p,scroll){location.hash='jan-'+p.day;show(p);if(scroll)$('post').scrollIntoView({block:'start'})}
+$('cal').onclick=v=>{const b=v.target.closest('[data-id]');if(b)go(P.find(p=>p.id===b.dataset.id),true)};
+$('post').addEventListener('click',async v=>{const b=v.target.closest('button');if(!b)return;
+  if(b.id==='prev'||b.id==='next')return go(P[P.indexOf(cur)+(b.id==='next'?1:-1)],true);
+  if(b.dataset.copy){const k=b.dataset.copy,t=k==='all'?cur.cards.map((c,i)=>`[${i+1}장]\n${text(c)}`).join('\n\n'):k==='cap'?cur.caption:text(cur.cards[k]),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{b.textContent='복사 실패'}setTimeout(()=>b.textContent=o,1500)}
+  if(b.id==='add'){const t=$('note').value.trim(),p=cur;if(!t)return;b.disabled=true;await save(async()=>{await db.collection('notes').add({post:p.id,who:$('who').value,text:t.slice(0,2000),at:Date.now()});store.set('woc-draft-'+p.id,'');if(cur===p)$('note').value=''},'메모를 남겼습니다.');sync()}
+  if(b.dataset.del){if(b.dataset.sure)await save(()=>db.doc('notes/'+b.dataset.del).delete(),'메모를 지웠습니다.');else{b.dataset.sure=1;b.textContent='정말 지우기'}}
+});
+$('post').addEventListener('change',v=>{const t=v.target;
+  if(t.id==='state')put(cur.id,{state:t.value});
+  if(t.id==='who')store.set('woc-who',t.value);
+  if(t.id==='link'){const u=t.value.trim();if(u&&!/^https:\/\//.test(u))return say('https:// 로 시작하는 주소를 넣어주세요.');put(cur.id,{link:u})}});
+$('post').addEventListener('input',v=>{if(v.target.id==='note')store.set('woc-draft-'+cur.id,v.target.value)});
+$('sw').innerHTML=Object.entries(D.axes).map(([k,c])=>`<button style="background:${c}" data-c="${c}" aria-label="${e(k)} 색상 ${c} 복사"><b>${e(k)}</b><span>${c}</span></button>`).join('');
+$('sw').onclick=async v=>{const b=v.target.closest('button');if(!b)return;const s=b.querySelector('span');try{await navigator.clipboard.writeText(b.dataset.c);s.textContent='복사했습니다'}catch{}setTimeout(()=>s.textContent=b.dataset.c,1500)};
+const pick=()=>P.find(p=>'#jan-'+p.day===location.hash)||P[0];
+addEventListener('hashchange',()=>{const p=pick();if(p!==cur)show(p)});
+show(pick());
+if(D.local){ // 로그인 없는 공유용: 상태는 보는 사람의 브라우저에만 저장
+  document.body.classList.add('local');try{work=JSON.parse(store.get('woc-work'))||{}}catch{}
+  ready=true;db={doc:p=>({set:async d=>store.set('woc-work',JSON.stringify({...work,[p.split('/')[1]]:d}))})};cal();sync();
+}else (async()=>{
+  const lost=()=>{gone=true;sync()};
+  if(!window.claude?.use)return lost();
+  db=await claude.use('db');if(!db)return lost();
+  const u=await claude.use('user');if(u){try{if(await u.can('data.write')===false)canWrite=false}catch{}}
+  const t=setTimeout(()=>{if(!ready)say('작업 상태를 아직 불러오지 못했습니다. 계속 시도하고 있습니다.')},10000);
+  db.collection('work').onSnapshot(s=>{work={};s.docs.forEach(d=>work[d.id]=d.data());if(!s.metadata.fromCache){ready=true;clearTimeout(t)}cal();sync()},()=>{clearTimeout(t);lost()});
+  db.collection('notes').onSnapshot(s=>{notes=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.at-b.at);sync()},lost);
+})();
+}</script></body></html>
