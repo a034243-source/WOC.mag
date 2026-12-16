@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WOC.mag 작업판</title>
-<meta name="claude:search" content="웰니스와 아웃도어 매거진의 카드뉴스 작업판. 한 달 발행 달력에서 날짜를 누르면 카드 시안, 장별 문구, 캡션, 확인할 것이 나오고, 작업 상태와 디자인 파일 링크, 메모를 함께 남긴다. 콘텐츠 캘린더, 편집 일정표, 디자이너 협업 보드.">
+<title>WOC 편집실</title>
+<meta name="claude:search" content="웰니스와 아웃도어 매거진을 운영하는 편집실. 첫 화면에 오늘 올리거나 디자인할 글이 크게 나오고, 달력, 카드별 문구와 의견, 올리기 전 확인 목록을 오간다. 콘텐츠 캘린더, 편집 일정표, 디자이너 협업 보드.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Serif+KR:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121a18);--ink:light-dark(#17211e,#eef2f0);--soft:light-dark(#edf0ee,#1e2926);--mute:light-dark(#56625e,#a5b2ad);--line:light-dark(#cdd5d1,#36443f)}
@@ -22,7 +22,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid #c9402b;outline-offset:2p
 .day.on{background:var(--c);color:#fff}.day strong{font-size:18px;line-height:1.1}.day .ax{font-weight:800;font-size:13px;margin-top:4px}.day .st{margin-top:auto;font-size:13px;padding-top:6px}
 .day[aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}.day .tp{margin-top:2px}
 .blank{visibility:hidden}
-#post{margin-top:40px;padding-top:32px;border-top:8px solid var(--c)}
+#post{padding-top:28px;border-top:8px solid var(--c)}
 .top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}.top p{font-weight:600}.top div{display:flex;gap:8px}
 .why{max-width:68ch;margin-top:14px;color:var(--mute)}
 .desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;background:var(--soft);padding:24px;border-radius:8px;margin-top:28px}
@@ -37,17 +37,34 @@ select,input,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px sol
 .card>b{font-size:15px;padding-top:3px}.card .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:23px;line-height:1.35;white-space:pre-line}.card .b{margin-top:8px;max-width:62ch;white-space:pre-line}.card .ph{margin-top:10px;font-size:15px;color:var(--mute)}
 #capt{white-space:pre-line;background:var(--soft);padding:24px;border-radius:8px;max-width:72ch}
 #chk{margin:0;padding-left:20px;max-width:72ch}
-body.local .desk{grid-template-columns:minmax(0,360px)}body.local .desk>div:nth-child(2),body.local label[for=link],body.local #link,body.local #open{display:none}
 .empty{background:var(--soft);padding:40px 24px;border-radius:8px;margin-top:28px;font-size:17px}
 .spec{margin-top:64px;padding-block:36px 8px;border-top:1px solid var(--line)}.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.sw button{border:0;color:#fff;text-align:left;padding:18px 16px;min-height:96px;font-size:14px}.sw b{display:block;font-size:16px;font-weight:800}
 dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;max-width:76ch}dt{font-weight:600}dd{margin:0}
 footer{padding-block:28px 48px;color:var(--mute);font-size:14px}
 @media(max-width:760px){.day{min-height:58px;padding:6px}.day .tp,.day .ax,.day .st{display:none}.day.on::after{content:attr(data-s);font-size:13px;margin-top:auto}.desk{grid-template-columns:minmax(0,1fr);padding:18px}.card{grid-template-columns:minmax(0,1fr) auto}.card>div{grid-column:1/-1;grid-row:2}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:8px}}
+
+header{border-bottom:1px solid var(--line);margin-bottom:28px;padding-block:20px 0;align-items:center}header h1{font-size:24px}
+nav{display:flex;gap:4px}nav a{padding:12px 14px;min-height:48px;color:inherit;text-decoration:none;font-weight:600;border-bottom:4px solid transparent}nav a[aria-current=page]{border-color:#c9402b}nav a:hover{background:var(--soft)}
+.now{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cover{aspect-ratio:4/5;width:100%;display:block;background:var(--c);color:#fff;text-decoration:none;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover div{padding:15% 9%;height:100%;display:flex;flex-direction:column;justify-content:space-between}.cover strong{font:600 clamp(28px,3.4vw,36px)/1.3 'Noto Serif KR',serif;white-space:pre-line}.cover span{font-weight:600;font-size:15px}
+.when{font-size:clamp(18px,2vw,22px);font-weight:600;margin-bottom:10px}.meta{margin-top:12px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.acts a{display:inline-flex;align-items:center;text-decoration:none}.acts a:not(.main){color:inherit}.main{background:#c9402b;color:#fff;border-color:#c9402b;font-weight:600}.main:hover{background:#a93321}
+.stock{margin-top:56px}.stock>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;align-items:center;margin-top:16px}.stock p b{display:block;font-size:22px;line-height:1.2}
+.strip{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}.strip i{height:36px;background:var(--soft);font-style:normal}.strip i.y{background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);grid-column:2}
+.todo{list-style:none;padding:0;margin:20px 0 0;max-width:860px}.todo li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.todo input{width:24px;min-height:24px;height:24px;margin:8px;accent-color:#c9402b}.todo label{margin:0;font-weight:400;font-size:16px;padding:5px 0}.todo a{display:block;color:var(--mute);font-size:14px}.todo .done label{text-decoration:line-through;color:var(--mute)}
+.ideas{margin-top:48px;max-width:760px}.ideas ul{list-style:none;padding:0;margin:14px 0}.ideas li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ideas form{display:flex;gap:8px}.ideas form .btn{flex:none}
+.card.hit{background:var(--soft);outline:12px solid var(--soft)}.lead{color:var(--mute);max-width:64ch;margin-top:8px}
+#live{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:6px;max-width:calc(100vw - 32px);font-size:15px}#live:empty{display:none}
+#notes .go{color:inherit;font-weight:600}.c2{display:flex;flex-direction:column;gap:6px}
+@media(max-width:760px){header{padding-top:14px}nav{width:100%;justify-content:space-between}nav a{padding:12px 8px}.now{grid-template-columns:minmax(0,1fr)}.now .cover{max-width:280px}.stock>div{grid-template-columns:minmax(0,1fr)}.ends{grid-column:1}.strip{gap:1px}.acts .btn{flex:1 1 140px;justify-content:center}.c2{flex-direction:row}}
 </style></head><body>
-<header><h1>WOC.mag 2027년 1월</h1><p id="sum"></p></header>
+<header><h1 id="name"></h1><nav aria-label="화면"><a href="#today">오늘</a><a href="#calendar">달력</a><a href="#checks">확인할 것</a></nav></header>
 <main>
-<div id="cal"></div>
-<section id="post" aria-live="off"></section>
+<section id="today"></section>
+<section id="calendar" hidden><h2>2027년 1월</h2><p class="lead" id="sum"></p><div id="cal" style="margin-top:20px"></div>
+<div class="ideas" id="ideas"><h3>떠오른 주제</h3><p class="lead">적어두면 다음 기획 때 WOC가 읽습니다.</p><ul id="ilist"></ul><form id="iform"><input id="idea" maxlength="300" aria-label="떠오른 주제" placeholder="예: 비 오는 날 걷기 좋은 곳"><button class="btn">적어두기</button></form></div>
 <section class="spec"><h3>디자인 기준</h3>
 <div class="sw" id="sw"></div>
 <dl><dt>크기</dt><dd>1080 × 1350px (4:5), 좌우 여백 90px. 프로필 격자에서 양옆이 조금 잘리니 글자는 여백 안쪽에 둡니다.</dd>
@@ -55,86 +72,127 @@ footer{padding-block:28px 48px;color:var(--mute);font-size:14px}
 <dt>본문 크기</dt><dd>휴대폰에서 읽히도록 36px 이상을 권합니다.</dd>
 <dt>분위기</dt><dd>사진과 글이 중심인 감성 에디토리얼. 시안의 풍경 그림은 임시이니 사진으로 바꿔주세요.</dd>
 <dt>하단 표기</dt><dd>왼쪽 WELLNESS OUTDOOR CLUB, 오른쪽 WOC.mag</dd></dl></section>
+</section>
+<section id="checks" hidden><h2>확인할 것</h2><p class="lead" id="cleft"></p><ul class="todo" id="clist"></ul></section>
+<section id="post" hidden></section>
 </main>
+<div id="live" role="status"></div>
 <footer>WELLNESS OUTDOOR CLUB. Take Your Wellness Outside.</footer>
 <script id="data" type="application/json">__DATA__</script>
 <script>{
-const D=JSON.parse(document.getElementById('data').textContent),P=D.posts,$=i=>document.getElementById(i);
+const D=JSON.parse(document.getElementById('data').textContent),P=D.posts,L=D.local,$=i=>document.getElementById(i);
 const S=['원고 준비 중','디자인 대기','디자인 중','확인 요청','완성','업로드함'],short=['글','대기','작업','확인','완성','올림'];
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let work={},notes=[],db=null,ready=false,canWrite=true,cur=null,gone=false;
-const st=p=>{const s=work[p.id]?.state;return S.includes(s)?s:(p.cards.length?S[1]:S[0])};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-function cal(){
-  const f=document.activeElement?.dataset?.id;
-  let h=[...'월화수목금토일'].map(d=>`<b>${d}</b>`).join('')+'<span class="blank"></span>'.repeat(4);
-  for(let d=1;d<=31;d++){const p=P.find(x=>x.day===d);
-    h+=p?`<button class="day on" data-id="${p.id}" data-s="${short[S.indexOf(st(p))]}" style="--c:${D.axes[p.axis]}" aria-current="${p===cur}" aria-label="1월 ${d}일 ${e(p.axis)} ${e(p.topic)}, ${st(p)}"><strong>${d}</strong><span class="ax">${e(p.axis)}</span><span class="tp">${e(p.topic)}</span><span class="st">${st(p)}</span></button>`:`<div class="day"><strong>${d}</strong></div>`}
-  $('cal').innerHTML=h;if(f)document.querySelector(`[data-id="${f}"]`)?.focus();
-  const n=s=>P.filter(p=>S.indexOf(st(p))>=s).length;
-  $('sum').textContent=`모두 ${P.length}개, 글 준비 ${n(1)}개, 디자인 완성 ${n(4)}개, 업로드 ${n(5)}개`;
-}
+let work={},notes=[],checks={},ideas=[],db=null,ready=false,canWrite=true,gone=false,cur=null,hit=0,view='';
+$('name').textContent=L?'WOC.mag 디자인 작업판':'WOC 편집실';$('ideas').hidden=L;
+const st=p=>{const s=work[p.id]?.state;return S.includes(s)?s:(p.cards.length?S[1]:S[0])},ix=p=>S.indexOf(st(p));
+let timer;const say=t=>{$('live').textContent=t;clearTimeout(timer);if(t)timer=setTimeout(()=>$('live').textContent='',4000)};
+const ok=()=>ready&&canWrite&&!gone,off=()=>ok()?'':'disabled';
+const now=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())},first=new Date(2027,0,1);
+const gap=()=>Math.round((first-now())/864e5);
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m||'복사했습니다.')}catch{say('복사하지 못했습니다. 글을 길게 눌러 복사해주세요.')}};
 const text=c=>[c.title,c.sub,c.body,...(c.items||[]).map(i=>'- '+i)].filter(Boolean).join('\n');
-function show(p){
+const cover=p=>`<a class="cover" href="#jan-${p.day}" style="--c:${D.axes[p.axis]}" aria-label="${e(p.topic)} 글 열기">${p.imgs.length?`<img src="${p.imgs[0]}" alt="표지 시안">`:`<div><span>${e(p.axis)}</span><strong>${e(p.cards[0]?.title||p.topic)}</strong><span>시안 없음</span></div>`}</a>`;
+function drawToday(){
+  const g=gap(),d=1-g,pre=g>0;
+  const p=pre?P.find(x=>ix(x)>0&&ix(x)<4):P.find(x=>x.day===d);
+  const from=Math.max(1,d),run=f=>{let n=0;for(let k=from;k<=31;k++){if(!f(P.find(x=>x.day===k)))break;n++}return n};
+  const bar=(name,f)=>`<div><p>${name}<b>${run(f)}일 치</b></p><div class="strip" role="img" aria-label="${name} ${P.filter(f).length}개 준비">${P.map(x=>`<i class="${f(x)?'y':''}" title="1월 ${x.day}일"></i>`).join('')}</div><p class="ends"><span>1일</span><span>31일</span></p></div>`;
+  let h='';
+  if(p){const n=ix(p),next=pre?S[n+1]:S[5];
+    h=`<div class="now">${cover(p)}<div><p class="when">${pre?`창간까지 ${g}일. 다음에 디자인할 글`:'오늘 올릴 글'}</p><h2>${e(p.topic)}</h2><p class="meta">1월 ${p.day}일 ${p.wd}요일, ${e(p.axis)}, 카드 ${p.cards.length}장, ${st(p)}</p>
+    ${!pre&&n<4?'<p class="meta">디자인이 아직 완성되지 않았습니다.</p>':''}
+    <div class="acts">${pre?`<a class="btn main" href="#jan-${p.day}">글 열기</a><button class="btn" data-copy="all" data-p="${p.id}">전체 문구 복사</button>`:`<button class="btn main" data-copy="cap" data-p="${p.id}" ${p.caption?'':'disabled'}>캡션 복사</button><a class="btn" href="#jan-${p.day}">글 열기</a>`}
+    ${n<5&&(pre||n>0)?`<button class="btn" data-next="${next}" data-p="${p.id}" ${off()}>"${next}"으로 바꾸기</button>`:''}</div></div></div>`}
+  else h=`<h2>${pre?'준비된 글의 디자인이 모두 끝났습니다':'1월 글을 모두 지나왔습니다'}</h2><p class="lead">${pre?'다음 원고를 WOC에게 부탁해보세요.':'2월 편성을 WOC와 함께 정해보세요.'}</p>`;
+  h+=`<div class="stock"><h3>${pre?'창간일부터':'오늘부터'} 이어서 준비된 날</h3>${bar('글',x=>x.cards.length>0)}${bar('디자인',x=>ix(x)>=4)}</div>`;
+  $('today').innerHTML=h;
+}
+function drawCal(){
+  const f=document.activeElement?.dataset?.id,t=1-gap();
+  let h=[...'월화수목금토일'].map(d=>`<b>${d}</b>`).join('')+'<span class="blank"></span>'.repeat(4);
+  for(const p of P)h+=`<button class="day on" data-id="${p.id}" data-s="${short[ix(p)]}" style="--c:${D.axes[p.axis]}" aria-current="${p.day===t}" aria-label="1월 ${p.day}일 ${e(p.axis)} ${e(p.topic)}, ${st(p)}"><strong>${p.day}</strong><span class="ax">${e(p.axis)}</span><span class="tp">${e(p.topic)}</span><span class="st">${st(p)}</span></button>`;
+  $('cal').innerHTML=h;if(f)document.querySelector(`[data-id="${f}"]`)?.focus();
+  const n=s=>P.filter(p=>ix(p)>=s).length;
+  $('sum').textContent=`모두 ${P.length}개. 글 준비 ${n(1)}개, 디자인 완성 ${n(4)}개, 업로드 ${n(5)}개.`;
+}
+const key=(p,c)=>{let h=0;for(const x of c)h=(h*31+x.charCodeAt(0))>>>0;return p.id+'-'+h.toString(36)};
+function drawChecks(){
+  const f=document.activeElement?.id,a=P.filter(p=>ix(p)<5).flatMap(p=>p.checks.filter(c=>c!=='없음').map(c=>({p,c,k:key(p,c)}))),left=a.filter(x=>!checks[x.k]?.done);
+  $('cleft').textContent=left.length?`${left.length}개 남았습니다. 올릴 날짜가 빠른 순서입니다.`:'모두 확인했습니다.';
+  $('clist').innerHTML=[...left,...a.filter(x=>checks[x.k]?.done)].map(x=>`<li class="${checks[x.k]?.done?'done':''}"><input type="checkbox" id="c-${x.k}" data-k="${x.k}" ${checks[x.k]?.done?'checked':''} ${off()}><div><label for="c-${x.k}">${e(x.c)}</label><a href="#jan-${x.p.day}">1월 ${x.p.day}일, ${e(x.p.topic)}</a></div></li>`).join('');
+  if(f?.startsWith('c-'))$(f)?.focus();
+}
+function drawIdeas(){$('ilist').innerHTML=ideas.map(i=>`<li><span>${e(i.text)}</span>${canWrite?`<button class="btn" data-idel="${e(i.id)}">지우기</button>`:''}</li>`).join('');$('idea').disabled=!ok()}
+function drawPost(p){
   cur=p;const i=P.indexOf(p),box=$('post');box.style.setProperty('--c',D.axes[p.axis]);
-  box.innerHTML=`<div class="top"><p>1월 ${p.day}일 ${p.wd}요일, ${e(p.axis)}</p><div><button class="btn" id="prev" ${i?'':'disabled'}>이전 글</button><button class="btn" id="next" ${i<P.length-1?'':'disabled'}>다음 글</button></div></div>
+  box.innerHTML=`<div class="top"><p>1월 ${p.day}일 ${p.wd}요일, ${e(p.axis)}</p><div><button class="btn" data-go="${i-1}" ${i?'':'disabled'}>이전 글</button><button class="btn" data-go="${i+1}" ${i<P.length-1?'':'disabled'}>다음 글</button></div></div>
   <h2>${e(p.topic)}</h2>${p.why?`<p class="why">${e(p.why)}</p>`:''}
-  <div class="desk"><div><label for="state">${D.local?'내 작업 표시 (이 브라우저에만 저장)':'작업 상태'}</label><select id="state">${S.map(s=>`<option>${s}</option>`).join('')}</select>
-  <label for="link">디자인 파일 링크</label><input id="link" type="url" placeholder="https:// 로 시작하는 피그마, 캔바, 드라이브 주소"><a id="open" target="_blank" rel="noopener" hidden>디자인 파일 열기</a></div>
-  <div><label for="note">메모</label><ul id="notes"></ul><textarea id="note" placeholder="고칠 점이나 궁금한 점"></textarea><div class="row"><select id="who" aria-label="작성자"><option>운영자</option><option>디자이너</option></select><button class="btn" id="add">메모 남기기</button></div></div><p id="msg" role="status"></p></div>
-  ${p.cards.length?`${p.imgs.length?`<div class="gal" tabindex="0" aria-label="카드 시안">${p.imgs.map((s,k)=>`<img src="${s}" alt="카드 시안 ${k+1}장" loading="lazy">`).join('')}</div>`:''}
-  <div class="sec"><h3>카드 문구</h3><button class="btn" data-copy="all">전체 문구 복사</button></div>
-  ${p.cards.map((c,k)=>`<div class="card"><b>${k+1}장</b><div><p class="t">${e(c.title)}</p>${c.sub?`<p class="b">${e(c.sub)}</p>`:''}${c.body?`<p class="b">${e(c.body)}</p>`:''}${c.items?.length?`<p class="b">${c.items.map(e).join('\n')}</p>`:''}${c.photo?`<p class="ph">사진 제안: ${e(c.photo)}</p>`:''}</div><button class="btn" data-copy="${k}" aria-label="${k+1}장 문구 복사">복사</button></div>`).join('')}
-  <div class="sec"><h3>캡션</h3><button class="btn" data-copy="cap">캡션 복사</button></div><p id="capt">${e(p.caption)}</p>
+  ${p.imgs.length?`<div class="gal" tabindex="0" aria-label="카드 시안">${p.imgs.map((s,k)=>`<img src="${s}" alt="카드 시안 ${k+1}장" loading="lazy">`).join('')}</div>`:''}
+  <div class="desk"><div><label for="state">${L?'내 작업 표시 (이 브라우저에만 저장)':'작업 상태'}</label><select id="state">${S.map(s=>`<option>${s}</option>`).join('')}</select>
+  ${L?'':'<label for="link">디자인 파일 링크</label><input id="link" type="url" placeholder="https:// 로 시작하는 주소"><a id="open" target="_blank" rel="noopener" hidden>디자인 파일 열기</a>'}</div>
+  <div><label for="note">의견</label>${L?'':'<ul id="notes"></ul>'}<textarea id="note" placeholder="고칠 점이나 궁금한 점"></textarea>
+  <div class="row" style="flex-wrap:wrap"><select id="card" aria-label="어느 카드"><option value="0">글 전체</option>${p.cards.map((c,k)=>`<option value="${k+1}">${k+1}장</option>`).join('')}</select>${L?'':'<select id="who" aria-label="작성자"><option>운영자</option><option>디자이너</option></select><button class="btn" id="add">남기기</button>'}<button class="btn ${L?'main':''}" id="send">카카오톡에 보낼 글 복사</button></div>
+  <p class="ph" style="margin-top:10px;font-size:14px;color:var(--mute)">복사한 글에는 이 카드로 바로 열리는 링크가 들어갑니다.</p></div></div>
+  ${p.cards.length?`<div class="sec"><h3>카드 문구</h3><button class="btn" data-copy="all" data-p="${p.id}">전체 문구 복사</button></div>
+  ${p.cards.map((c,k)=>`<div class="card" id="card-${k+1}"><b>${k+1}장</b><div><p class="t">${e(c.title)}</p>${c.sub?`<p class="b">${e(c.sub)}</p>`:''}${c.body?`<p class="b">${e(c.body)}</p>`:''}${c.items?.length?`<p class="b">${c.items.map(e).join('\n')}</p>`:''}${c.photo?`<p class="ph">사진 제안: ${e(c.photo)}</p>`:''}</div><span class="c2"><button class="btn" data-copy="${k}" data-p="${p.id}" aria-label="${k+1}장 문구 복사">복사</button><button class="btn" data-say="${k+1}" aria-label="${k+1}장에 의견 쓰기">의견</button></span></div>`).join('')}
+  <div class="sec"><h3>캡션</h3><button class="btn" data-copy="cap" data-p="${p.id}">캡션 복사</button></div><p id="capt">${e(p.caption)}</p>
   ${p.checks.length?`<div class="sec"><h3>올리기 전에 확인할 것</h3></div><ul id="chk">${p.checks.map(c=>`<li>${e(c)}</li>`).join('')}</ul>`:''}`:`<p class="empty">원고를 준비하고 있습니다.${p.need?` 남은 일: ${e(p.need)}`:''}</p>`}`;
-  $('who').value=store.get('woc-who')==='디자이너'?'디자이너':'운영자';$('note').value=store.get('woc-draft-'+p.id)||'';
-  sync();cal();
+  if(!L)$('who').value=store.get('woc-who')==='디자이너'?'디자이너':'운영자';$('note').value=store.get('woc-draft-'+p.id)||'';sync();
 }
-function sync(){ if(!cur)return;
-  const w=work[cur.id]||{};
-  if(document.activeElement!==$('state'))$('state').value=st(cur);
+function sync(){if(!cur||view!=='post')return;
+  const w=work[cur.id]||{};if(document.activeElement!==$('state'))$('state').value=st(cur);$('state').disabled=!ok();if(L)return;
   if(document.activeElement!==$('link'))$('link').value=w.link||'';
-  const ok=/^https:\/\//.test(w.link||'');$('open').hidden=!ok;if(ok)$('open').href=w.link;
-  const ns=notes.filter(n=>n.post===cur.id);
-  $('notes').innerHTML=ns.map(n=>`<li>${e(n.text)}<small><span>${e(n.who)}, ${e(new Date(n.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span>${canWrite?`<button data-del="${e(n.id)}">지우기</button>`:''}</small></li>`).join('');
-  for(const i of['state','link','note','add','who'])$(i).disabled=!ready||!canWrite||gone;
-  if(gone)say('지금은 저장할 수 없습니다. 원고는 그대로 볼 수 있습니다.');
-  else if(!ready)say('저장된 작업 상태를 불러오는 중입니다.');
-  else if(!canWrite)say('보기 권한으로 열었습니다. 상태와 메모를 바꾸려면 편집 권한이 필요합니다.');
-  else if(/불러오는|보기 권한/.test($('msg').textContent))say('');
+  const u=/^https:\/\//.test(w.link||'');$('open').hidden=!u;if(u)$('open').href=w.link;
+  $('notes').innerHTML=notes.filter(n=>n.post===cur.id).map(n=>`<li>${+n.card?`<a class="go" href="#jan-${cur.day}-${+n.card}">${+n.card}장</a> `:''}${e(n.text)}<small><span>${e(n.who)}, ${e(new Date(n.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span>${canWrite?`<button data-del="${e(n.id)}">지우기</button>`:''}</small></li>`).join('');
+  for(const i of['link','add'])$(i).disabled=!ok();
 }
-const say=t=>{$('msg').textContent=t};
-async function save(fn,done){try{await fn();say(done)}catch(x){if(x?.code==='invalid_argument'){canWrite=false;sync()}else say('저장하지 못했습니다. 잠시 뒤 다시 해보세요.')}}
+function draw(){if(view==='today')drawToday();if(view==='calendar'){drawCal();drawIdeas()}if(view==='checks')drawChecks();sync()}
+function route(){
+  const m=location.hash.match(/^#jan-(\d+)(?:-(\d+))?$/),p=m&&P.find(x=>x.day===+m[1]),old=view+(cur?.id||'');
+  view=p?'post':['calendar','checks'].includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  for(const v of['today','calendar','checks','post'])$(v).hidden=v!==view;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(p?'calendar':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(p){if(old!=='post'+p.id)drawPost(p);document.querySelector('.hit')?.classList.remove('hit');const c=m[2]&&$('card-'+m[2]);if(c){c.classList.add('hit');$('card').value=m[2];requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}else scrollTo(0,0)}
+  else{draw();scrollTo(0,0)}
+}
+async function save(fn,done){try{await fn();say(done);return true}catch(x){if(x?.code==='invalid_argument'){canWrite=false;draw();say('보기 권한이라 바꿀 수 없습니다.')}else say('저장하지 못했습니다. 잠시 뒤 다시 해보세요.')}}
 let chain=Promise.resolve();
-const put=(id,patch)=>chain=chain.then(()=>save(async()=>{const n={...(work[id]||{}),...patch};await db.doc('work/'+id).set(n);work[id]=n},'저장했습니다.')).then(()=>{cal();sync()});
-function go(p,scroll){location.hash='jan-'+p.day;show(p);if(scroll)$('post').scrollIntoView({block:'start'})}
-$('cal').onclick=v=>{const b=v.target.closest('[data-id]');if(b)go(P.find(p=>p.id===b.dataset.id),true)};
-$('post').addEventListener('click',async v=>{const b=v.target.closest('button');if(!b)return;
-  if(b.id==='prev'||b.id==='next')return go(P[P.indexOf(cur)+(b.id==='next'?1:-1)],true);
-  if(b.dataset.copy){const k=b.dataset.copy,t=k==='all'?cur.cards.map((c,i)=>`[${i+1}장]\n${text(c)}`).join('\n\n'):k==='cap'?cur.caption:text(cur.cards[k]),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{b.textContent='복사 실패'}setTimeout(()=>b.textContent=o,1500)}
-  if(b.id==='add'){const t=$('note').value.trim(),p=cur;if(!t)return;b.disabled=true;await save(async()=>{await db.collection('notes').add({post:p.id,who:$('who').value,text:t.slice(0,2000),at:Date.now()});store.set('woc-draft-'+p.id,'');if(cur===p)$('note').value=''},'메모를 남겼습니다.');sync()}
-  if(b.dataset.del){if(b.dataset.sure)await save(()=>db.doc('notes/'+b.dataset.del).delete(),'메모를 지웠습니다.');else{b.dataset.sure=1;b.textContent='정말 지우기'}}
+const put=(id,patch)=>chain=chain.then(()=>save(async()=>{const n={...(work[id]||{}),...patch};await db.doc('work/'+id).set(n);work[id]=n},'저장했습니다.')).then(draw);
+document.addEventListener('click',async v=>{const b=v.target.closest('button');if(!b)return;const x=b.dataset,p=P.find(q=>q.id===x.p);
+  if(x.id)location.hash='jan-'+P.find(q=>q.id===x.id).day;
+  if(x.go)location.hash='jan-'+P[x.go].day;
+  if(x.next)put(x.p,{state:x.next});
+  if(x.copy)copy(x.copy==='all'?p.cards.map((c,i)=>`[${i+1}장]\n${text(c)}`).join('\n\n'):x.copy==='cap'?p.caption:text(p.cards[x.copy]));
+  if(x.say){$('card').value=x.say;$('note').scrollIntoView({block:'center'});$('note').focus({preventScroll:true})}
+  if(b.id==='send'){const t=$('note').value.trim(),k=+$('card').value;if(!t)return say('의견을 먼저 적어주세요.');copy(`[WOC 1월 ${cur.day}일 · ${cur.topic} · ${k?k+'장':'글 전체'}]\n${t}\n${D.site}#jan-${cur.day}${k?'-'+k:''}`,'복사했습니다. 카카오톡에 붙여넣어 주세요.')}
+  if(b.id==='add'){const t=$('note').value.trim(),q=cur;if(!t)return say('의견을 먼저 적어주세요.');b.disabled=true;if(await save(()=>db.collection('notes').add({post:q.id,card:+$('card').value,who:$('who').value,text:t.slice(0,2000),at:Date.now()}),'의견을 남겼습니다.')){store.set('woc-draft-'+q.id,'');if(cur===q)$('note').value=''}sync()}
+  if(x.del||x.idel){if(x.sure)await save(()=>db.doc(x.del?'notes/'+x.del:'ideas/'+x.idel).delete(),'지웠습니다.');else{x.sure=1;b.textContent='정말 지우기'}}
+  if(x.c)copy(x.c,x.c+' 색상을 복사했습니다.');
 });
-$('post').addEventListener('change',v=>{const t=v.target;
+document.addEventListener('change',v=>{const t=v.target;
   if(t.id==='state')put(cur.id,{state:t.value});
   if(t.id==='who')store.set('woc-who',t.value);
-  if(t.id==='link'){const u=t.value.trim();if(u&&!/^https:\/\//.test(u))return say('https:// 로 시작하는 주소를 넣어주세요.');put(cur.id,{link:u})}});
-$('post').addEventListener('input',v=>{if(v.target.id==='note')store.set('woc-draft-'+cur.id,v.target.value)});
+  if(t.id==='link'){const u=t.value.trim();if(u&&!/^https:\/\//.test(u))return say('https:// 로 시작하는 주소를 넣어주세요.');put(cur.id,{link:u})}
+  if(t.dataset.k){const d=t.checked;save(()=>db.doc('checks/'+t.dataset.k).set({done:d,at:Date.now()}),d?'확인했습니다.':'다시 남겨두었습니다.')}});
+document.addEventListener('input',v=>{if(v.target.id==='note')store.set('woc-draft-'+cur.id,v.target.value)});
+$('iform').onsubmit=async v=>{v.preventDefault();const t=$('idea').value.trim();if(t&&ok()&&await save(()=>db.collection('ideas').add({text:t,at:Date.now()}),'적어두었습니다.'))$('idea').value=''};
 $('sw').innerHTML=Object.entries(D.axes).map(([k,c])=>`<button style="background:${c}" data-c="${c}" aria-label="${e(k)} 색상 ${c} 복사"><b>${e(k)}</b><span>${c}</span></button>`).join('');
-$('sw').onclick=async v=>{const b=v.target.closest('button');if(!b)return;const s=b.querySelector('span');try{await navigator.clipboard.writeText(b.dataset.c);s.textContent='복사했습니다'}catch{}setTimeout(()=>s.textContent=b.dataset.c,1500)};
-const pick=()=>P.find(p=>'#jan-'+p.day===location.hash)||P[0];
-addEventListener('hashchange',()=>{const p=pick();if(p!==cur)show(p)});
-show(pick());
-if(D.local){ // 로그인 없는 공유용: 상태는 보는 사람의 브라우저에만 저장
-  document.body.classList.add('local');try{work=JSON.parse(store.get('woc-work'))||{}}catch{}
-  ready=true;db={doc:p=>({set:async d=>store.set('woc-work',JSON.stringify({...work,[p.split('/')[1]]:d}))})};cal();sync();
-}else (async()=>{
-  const lost=()=>{gone=true;sync()};
-  if(!window.claude?.use)return lost();
-  db=await claude.use('db');if(!db)return lost();
-  const u=await claude.use('user');if(u){try{if(await u.can('data.write')===false)canWrite=false}catch{}}
-  const t=setTimeout(()=>{if(!ready)say('작업 상태를 아직 불러오지 못했습니다. 계속 시도하고 있습니다.')},10000);
-  db.collection('work').onSnapshot(s=>{work={};s.docs.forEach(d=>work[d.id]=d.data());if(!s.metadata.fromCache){ready=true;clearTimeout(t)}cal();sync()},()=>{clearTimeout(t);lost()});
-  db.collection('notes').onSnapshot(s=>{notes=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.at-b.at);sync()},lost);
-})();
+addEventListener('hashchange',route);
+const lost=()=>{gone=true;draw();say('지금은 저장할 수 없습니다. 원고는 그대로 볼 수 있습니다.')};
+function start(){
+  const all=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='work'&&!s.metadata.fromCache)ready=true;draw()},lost);
+  const map=a=>Object.fromEntries(a.map(({id,...d})=>[id,d])),time=a=>a.sort((x,y)=>x.at-y.at);
+  all('work',a=>work=map(a));all('checks',a=>checks=map(a));if(!L){all('notes',a=>notes=time(a));all('ideas',a=>ideas=time(a))}
+}
+if(L){ // 로그인 없는 공유용: 보는 사람의 브라우저에만 저장
+  let C;try{C=JSON.parse(store.get('woc-local'))||{}}catch{C={}}const W={},snap=c=>({docs:Object.entries(C[c]||{}).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+  db={doc:p=>({set:async d=>{const[c,i]=p.split('/');(C[c]??={})[i]=d;store.set('woc-local',JSON.stringify(C));W[c]?.(snap(c))}}),collection:c=>({onSnapshot:f=>{W[c]=f;f(snap(c))}})};
+  route();start();
+}else{route();(async()=>{
+  if(!window.claude?.use)return lost();db=await claude.use('db');if(!db)return lost();
+  const u=await claude.use('user');if(u){try{if(await u.can('data.write')===false){canWrite=false;say('보기 권한으로 열었습니다.')}}catch{}}
+  setTimeout(()=>{if(!ready&&!gone)say('작업 상태를 아직 불러오지 못했습니다. 계속 시도하고 있습니다.')},10000);start();
+})()}
 }</script></body></html>
