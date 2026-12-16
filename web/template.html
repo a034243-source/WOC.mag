@@ -54,6 +54,7 @@ nav{display:flex;gap:4px}nav a{padding:12px 14px;min-height:48px;color:inherit;t
 .strip{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}.strip i{height:36px;background:var(--soft);font-style:normal}.strip i.y{background:var(--ink)}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);grid-column:2}
 .todo{list-style:none;padding:0;margin:20px 0 0;max-width:860px}.todo li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.todo input{width:24px;min-height:24px;height:24px;margin:8px;accent-color:#c9402b}.todo label{margin:0;font-weight:400;font-size:16px;padding:5px 0}.todo a{display:block;color:var(--mute);font-size:14px}.todo .done label{text-decoration:line-through;color:var(--mute)}
+#gate{max-width:1240px;margin:0 auto 28px;padding:20px max(16px,3vw);background:var(--soft)}#gate .row{max-width:420px}#gate .btn{flex:none}#gmsg{font-size:15px;margin-top:8px}.recent{margin-top:48px;max-width:860px}.recent ul{list-style:none;padding:0;margin:12px 0 0}.recent li{border-top:1px solid var(--line)}.recent a{display:block;padding:14px 0;color:inherit;text-decoration:none}.recent a:hover{background:var(--soft)}.recent small{display:block;color:var(--mute);font-size:14px}
 .ideas{margin-top:48px;max-width:760px}.ideas ul{list-style:none;padding:0;margin:14px 0}.ideas li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ideas form{display:flex;gap:8px}.ideas form .btn{flex:none}
 .card.hit{background:var(--soft);outline:12px solid var(--soft)}.lead{color:var(--mute);max-width:64ch;margin-top:8px}
 #live{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:6px;max-width:calc(100vw - 32px);font-size:15px}#live:empty{display:none}
@@ -61,10 +62,11 @@ nav{display:flex;gap:4px}nav a{padding:12px 14px;min-height:48px;color:inherit;t
 @media(max-width:760px){header{padding-top:14px}nav{width:100%;justify-content:space-between}nav a{padding:12px 8px}.now{grid-template-columns:minmax(0,1fr)}.now .cover{max-width:280px}.stock>div{grid-template-columns:minmax(0,1fr)}.ends{grid-column:1}.strip{gap:1px}.acts .btn{flex:1 1 140px;justify-content:center}.c2{flex-direction:row}}
 </style></head><body>
 <header><h1 id="name"></h1><nav aria-label="화면"><a href="#today">오늘</a><a href="#calendar">달력</a><a href="#checks">확인할 것</a></nav></header>
+<form id="gate" hidden><label for="pass">입장 암호를 넣으면 작업 상태와 의견을 함께 볼 수 있습니다</label><div class="row"><input id="pass" type="password" autocomplete="off"><button class="btn main">들어가기</button></div><p id="gmsg"></p></form>
 <main>
 <section id="today"></section>
 <section id="calendar" hidden><h2>2027년 1월</h2><p class="lead" id="sum"></p><div id="cal" style="margin-top:20px"></div>
-<div class="ideas" id="ideas"><h3>떠오른 주제</h3><p class="lead">적어두면 다음 기획 때 WOC가 읽습니다.</p><ul id="ilist"></ul><form id="iform"><input id="idea" maxlength="300" aria-label="떠오른 주제" placeholder="예: 비 오는 날 걷기 좋은 곳"><button class="btn">적어두기</button></form></div>
+<div class="ideas" id="ideas"><h3>떠오른 주제</h3><p class="lead">다음 기획 때 쓸 주제를 모아둡니다.</p><ul id="ilist"></ul><form id="iform"><input id="idea" maxlength="300" aria-label="떠오른 주제" placeholder="예: 비 오는 날 걷기 좋은 곳"><button class="btn">적어두기</button></form></div>
 <section class="spec"><h3>디자인 기준</h3>
 <div class="sw" id="sw"></div>
 <dl><dt>크기</dt><dd>1080 × 1350px (4:5), 좌우 여백 90px. 프로필 격자에서 양옆이 조금 잘리니 글자는 여백 안쪽에 둡니다.</dd>
@@ -80,7 +82,7 @@ nav{display:flex;gap:4px}nav a{padding:12px 14px;min-height:48px;color:inherit;t
 <footer>WELLNESS OUTDOOR CLUB. Take Your Wellness Outside.</footer>
 <script id="data" type="application/json">__DATA__</script>
 <script>{
-const D=JSON.parse(document.getElementById('data').textContent),P=D.posts,L=D.local,$=i=>document.getElementById(i);
+const D=JSON.parse(document.getElementById('data').textContent),P=D.posts,R=D.local&&!!D.api,L=D.local&&!R,$=i=>document.getElementById(i);
 const S=['원고 준비 중','디자인 대기','디자인 중','확인 요청','완성','업로드함'],short=['글','대기','작업','확인','완성','올림'];
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
@@ -107,6 +109,7 @@ function drawToday(){
     ${n<5&&(pre||n>0)?`<button class="btn" data-next="${next}" data-p="${p.id}" ${off()}>"${next}"으로 바꾸기</button>`:''}</div></div></div>`}
   else h=`<h2>${pre?'준비된 글의 디자인이 모두 끝났습니다':'1월 글을 모두 지나왔습니다'}</h2><p class="lead">${pre?'다음 원고를 WOC에게 부탁해보세요.':'2월 편성을 WOC와 함께 정해보세요.'}</p>`;
   h+=`<div class="stock"><h3>${pre?'창간일부터':'오늘부터'} 이어서 준비된 날</h3>${bar('글',x=>x.cards.length>0)}${bar('디자인',x=>ix(x)>=4)}</div>`;
+  if(!L&&notes.length)h+=`<div class="recent"><h3>최근 의견</h3><ul>${notes.slice(-5).reverse().map(n=>{const q=P.find(x=>x.id===n.post);return q?`<li><a href="#jan-${q.day}${+n.card?'-'+ +n.card:''}">${e(n.text)}<small>${e(n.who)}, 1월 ${q.day}일 ${e(q.topic)}${+n.card?`, ${+n.card}장`:''}</small></a></li>`:''}).join('')}</ul></div>`;
   $('today').innerHTML=h;
 }
 function drawCal(){
@@ -182,7 +185,7 @@ $('sw').innerHTML=Object.entries(D.axes).map(([k,c])=>`<button style="background
 addEventListener('hashchange',route);
 const lost=()=>{gone=true;draw();say('지금은 저장할 수 없습니다. 원고는 그대로 볼 수 있습니다.')};
 function start(){
-  const all=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='work'&&!s.metadata.fromCache)ready=true;draw()},lost);
+  const all=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(!R&&c==='work'&&!s.metadata.fromCache)ready=true;draw()},lost);
   const map=a=>Object.fromEntries(a.map(({id,...d})=>[id,d])),time=a=>a.sort((x,y)=>x.at-y.at);
   all('work',a=>work=map(a));all('checks',a=>checks=map(a));if(!L){all('notes',a=>notes=time(a));all('ideas',a=>ideas=time(a))}
 }
@@ -190,6 +193,20 @@ if(L){ // 로그인 없는 공유용: 보는 사람의 브라우저에만 저장
   let C;try{C=JSON.parse(store.get('woc-local'))||{}}catch{C={}}const W={},snap=c=>({docs:Object.entries(C[c]||{}).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
   db={doc:p=>({set:async d=>{const[c,i]=p.split('/');(C[c]??={})[i]=d;store.set('woc-local',JSON.stringify(C));W[c]?.(snap(c))}}),collection:c=>({onSnapshot:f=>{W[c]=f;f(snap(c))}})};
   route();start();
+}else if(R){ // 함께 쓰는 편집실: 구글 시트에 저장
+  let C={},pass=store.get('woc-pass')||'',stamp=0,down=false;const W={};
+  const snap=c=>({docs:Object.entries(C[c]||{}).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+  const call=async q=>{const r=await(await fetch(D.api,{method:'POST',body:JSON.stringify({...q,pass})})).json();if(!r.ok)throw{code:r.error};return r};
+  const gate=m=>{ready=false;$('gate').hidden=false;$('gmsg').textContent=m||'';draw()};
+  const pull=async()=>{if(!pass||document.hidden)return;const t=stamp;try{const r=await call({op:'list'});if(down){down=false;say('다시 연결되었습니다.')}
+    if(t!==stamp)return;$('gate').hidden=true;const fresh=!ready;ready=true;for(const c in W)if(fresh||JSON.stringify(C[c]||{})!==JSON.stringify(r.data[c]||{})){C[c]=r.data[c]||{};W[c](snap(c))}}
+    catch(x){if(x.code==='pass'){pass='';store.set('woc-pass','');gate('암호가 맞지 않습니다. 다시 넣어주세요.')}else if(x.code==='setup')gate('저장소 코드의 암호를 먼저 정해주세요.');else if(!down){down=true;say('연결이 끊겼습니다. 다시 연결하는 중입니다.')}}};
+  const write=async(q,f)=>{stamp++;try{await call(q);f();W[q.c](snap(q.c))}finally{stamp++}};
+  const set=(c,id,d)=>write({op:'set',c,id,d},()=>{(C[c]??={})[id]=d});
+  db={doc:p=>{const[c,id]=p.split('/');return{set:d=>set(c,id,d),delete:()=>write({op:'delete',c,id},()=>{delete C[c][id]})}},collection:c=>({add:d=>set(c,'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),d),onSnapshot:f=>{W[c]=f}})};
+  $('gate').onsubmit=async v=>{v.preventDefault();pass=$('pass').value.trim();if(!pass)return;store.set('woc-pass',pass);$('gmsg').textContent='들어가는 중입니다.';await pull();$('pass').value='';if(!ready&&down)$('gmsg').textContent='연결하지 못했습니다. 잠시 뒤 다시 해보세요.'};
+  route();start();if(pass)pull();else gate();
+  setInterval(pull,8000);document.addEventListener('visibilitychange',pull);
 }else{route();(async()=>{
   if(!window.claude?.use)return lost();db=await claude.use('db');if(!db)return lost();
   const u=await claude.use('user');if(u){try{if(await u.can('data.write')===false){canWrite=false;say('보기 권한으로 열었습니다.')}}catch{}}
